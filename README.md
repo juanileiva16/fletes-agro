@@ -1,23 +1,37 @@
 # Fletes Agro
 
-Nombre de trabajo para una aplicación de coordinación, seguimiento y trazabilidad del transporte agropecuario. El primer caso se va a elegir con un equipo ganadero.
+Seguimiento y trazabilidad del transporte agropecuario. El piloto usa un traslado ficticio de hacienda entre dos campos para responder tres preguntas del tablero.
 
-## Estado
+- ¿Hasta dónde sabemos que llegó el viaje?
+- ¿Quién dio el último aviso y cuánto tardó en registrarse?
+- ¿Coinciden los conteos de origen y destino?
 
-Base del repositorio para preparar el primer prototipo. La próxima conversación con quien conoce la operación va a definir qué traslado modelar, qué información hace falta y qué problema vale la pena atacar primero.
+## Probar el piloto
 
-| Archivo | Para qué sirve |
-| --- | --- |
-| [AGENTS.md](AGENTS.md) | Principios de producto, diseño de interfaz, modelado y trabajo con agentes. |
-| [docs/descubrimiento.md](docs/descubrimiento.md) | Hipótesis, preguntas abiertas y guía para reconstruir un viaje real. |
+Con Node.js 24 y npm, desde la raíz del repositorio, ejecutá lo siguiente.
 
-## Primer recorrido
+```sh
+npm ci
+npm run check
+npm run demo
+```
 
-1. Reconstruir con el equipo un traslado habitual y uno que se haya complicado.
-2. Elegir una decisión concreta que el prototipo pueda mejorar.
-3. Diseñar un recorrido corto con datos ficticios que representen esos casos. Validarlo con la persona que toma la decisión.
-4. Implementar y probar ese recorrido una vez que se acuerden el flujo y su criterio de aceptación.
+La demo corre en la terminal, en memoria y con datos ficticios. El comando de verificación comprueba los tipos con TypeScript y ejecuta las pruebas. También podés correr `npm run typecheck` o `npm test` por separado.
 
-## Verificación
+| Cargadas | Recibidas | Estado físico | Comparación |
+| ---: | ---: | --- | --- |
+| 70 | 70 | Recibido | Coincide |
+| 70 | 69 | Recibido | Revisar diferencia de −1 |
+| 70 | Sin aviso | Según los hitos informados | Pendiente |
 
-La base actual contiene documentación y configuración de Git. Usá `git show --check HEAD` para revisar el commit. Los comandos de ejecución y pruebas se incorporarán al definir la aplicación.
+Los números pertenecen a la demo. El cálculo usa las cantidades informadas en cada viaje. Registrar la recepción en la demo no cierra el DT-e en SIGSA.
+
+El flujo de [verificación](.github/workflows/verificar.yml) repite los controles y la demo en cada pull request y al subir cambios a `main`.
+
+## Para retomar el proyecto
+
+1. Revisá [lo observado y las preguntas pendientes](docs/descubrimiento.md) antes de convertir una pantalla en una regla.
+2. Leé [la decisión de arquitectura](ARCHITECTURE.md) y [las instrucciones de trabajo](AGENTS.md).
+3. Probá los dos resultados de la demo con quien coordina el viaje. Preguntale qué hizo la última vez que los conteos difirieron, a quién avisó y dónde quedó registrada la solución.
+
+El prototipo visual sigue en Figma. Esta base todavía carece de interfaz, servidor, cuentas y almacenamiento permanente.
