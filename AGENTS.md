@@ -2,7 +2,7 @@
 
 ## Propósito y contexto
 
-Construimos software para coordinar, seguir y registrar los viajes del transporte agropecuario. El primer piloto se enfoca en un tipo de traslado de hacienda. El circuito concreto se elige a partir de la entrevista. La propuesta contempla reutilizar la coordinación de viajes para granos cuando haya un caso validado.
+Construimos software para coordinar, seguir y registrar los viajes del transporte agropecuario. El primer piloto se enfoca en un tipo de traslado de hacienda. El prototipo explora un traslado campo a campo, pendiente de validar con el equipo. La propuesta contempla reutilizar la coordinación de viajes para granos cuando haya un caso validado.
 
 Leé [README.md](README.md) para ubicarte y [docs/descubrimiento.md](docs/descubrimiento.md) para entender qué sabemos, qué estamos suponiendo y cuál es el próximo paso. Si el equipo confirma una regla en conversación, registrá el acuerdo en el repositorio para que otro agente pueda retomarlo.
 
@@ -28,5 +28,13 @@ Leé [README.md](README.md) para ubicarte y [docs/descubrimiento.md](docs/descub
 1. Identificá el caso a resolver, la persona que lo usa y un resultado observable. Explicitá las suposiciones que afecten el comportamiento.
 2. Para cambios chicos alcanza una descripción breve y un criterio de aceptación. Si varias reglas o actores cambian a la vez, usá el flujo de especificación de Gentle AI si está disponible y guardá en Git las decisiones que otro agente deba conocer.
 3. Implementá el cambio más pequeño que complete el recorrido. Reutilizá lo que ya exista, evitá refactors ajenos al objetivo y preferí nombres del dominio a abreviaturas.
-4. Verificá el escenario principal y, cuando corresponda, el error más probable. Para reglas de negocio críticas, agregá una prueba automatizada con datos ficticios. Al crear las primeras comprobaciones de código, documentá en el README los comandos exactos para ejecutarlas.
+4. Verificá el escenario principal y, cuando corresponda, el error más probable. Para reglas de negocio críticas, agregá una prueba automatizada con datos ficticios. Mantené los comandos del README alineados con el proyecto.
 5. Al cerrar, indicá qué cambió, cómo se verificó y qué depende de validación con el equipo. Si se pide un commit, mantenelo pequeño y describí el resultado del cambio.
+
+## Verificación de cambios con o sin Gentle AI
+
+- Antes de editar, leé [la decisión de arquitectura](ARCHITECTURE.md) y revisá el estado de Git. Separá lo observado en el campo, el supuesto de la demo y la decisión técnica. Si falta una respuesta, registrá la pregunta en descubrimiento y acotá el cambio.
+- Para una regla nueva, escribí un ejemplo con situación inicial, acción y resultado observable. Agregá una prueba que falle por el motivo esperado, implementá lo mínimo y volvé a ejecutarla. Si tocás trazabilidad, probá también reenvíos o avisos tardíos.
+- Desde un checkout limpio usá Node.js 24 y `npm ci`. Corré `npm run check`, `npm run demo` y `git diff --check`. Revisá también `git diff --cached` antes de confirmar. Informá cualquier comprobación que no se pudo ejecutar.
+- Usá exclusivamente datos ficticios en código, ejemplos, prompts y pruebas. Excluí fotos de documentos, códigos de cierre, identificadores reales, credenciales y coordenadas de establecimientos.
+- Si cambia un límite del sistema, documentá la razón y cuándo conviene revisarlo. Al entregar, vinculá el caso con su prueba, indicá el resultado y dejá escrita la próxima pregunta de campo.
